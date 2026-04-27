@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/reservas.css">
+    <title>Reservas – Barber Shop</title>
+</head>
+
+<body>
+
+    <!-- ===================== HEADER ===================== -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <a href="index.html" class="tittle-logo">
+                    <span class="logo-icon">✂</span> BARBER SHOP
+                </a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="links-container" id="nav-links">
+                <a href="index.html#hero" class="link">Inicio</a>
+                <a href="index.html#servicios" class="link">Servicios</a>
+                <a href="index.html#contacto" class="link">Contacto</a>
+                <a href="reservas.html" class="link link-reserva">Reservas</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===================== CONTENIDO ===================== -->
+    <main class="reservas-page">
+
+        <div class="reservas-header">
+            <div class="section-badge">SISTEMA DE TURNOS</div>
+            <h1>RESERVÁ TU TURNO</h1>
+            <p>Elegí el servicio, el día y el horario que mejor se adapte a vos.</p>
+        </div>
+
+        <!-- Stepper -->
+        <div class="stepper">
+            <div class="step active" id="step-1">
+                <span class="step-num" id="snum-1">1</span>
+                <span>Servicio</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-2">
+                <span class="step-num" id="snum-2">2</span>
+                <span>Fecha</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-3">
+                <span class="step-num" id="snum-3">3</span>
+                <span>Horario</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-4">
+                <span class="step-num" id="snum-4">4</span>
+                <span>Confirmar</span>
+            </div>
+        </div>
+
+        <div class="reservas-container">
+
+            <!-- ---- Panel de Selección ---- -->
+            <div class="selection-panel">
+
+                <!-- Servicios -->
+                <div class="panel-section">
+                    <p class="panel-section-title">01 — ELEGÍ EL SERVICIO</p>
+                    <div class="service-options" id="service-options">
+                        <div class="service-option" data-service="Corte Clásico" data-price="$3.500">
+                            <span class="name">Corte Clásico</span>
+                            <span class="price">$3.500</span>
+                        </div>
+                        <div class="service-option" data-service="Fade / Degradé" data-price="$4.000">
+                            <span class="name">Fade / Degradé</span>
+                            <span class="price">$4.000</span>
+                        </div>
+                        <div class="service-option" data-service="Arreglo de Barba" data-price="$2.500">
+                            <span class="name">Arreglo de Barba</span>
+                            <span class="price">$2.500</span>
+                        </div>
+                        <div class="service-option" data-service="Corte + Barba" data-price="$5.500">
+                            <span class="name">Corte + Barba</span>
+                            <span class="price">$5.500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendario -->
+                <div class="panel-section">
+                    <p class="panel-section-title">02 — ELEGÍ EL DÍA</p>
+                    <div class="calendar-header">
+                        <button class="calendar-nav-btn" id="prev-month">&#8249;</button>
+                        <span class="calendar-month" id="calendar-month-label"></span>
+                        <button class="calendar-nav-btn" id="next-month">&#8250;</button>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid"></div>
+                </div>
+
+                <!-- Horarios -->
+                <div class="panel-section">
+                    <p class="panel-section-title">03 — ELEGÍ EL HORARIO</p>
+                    <div id="time-slots-container">
+                        <p class="no-date-msg">Primero seleccioná una fecha.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ---- Panel Resumen ---- -->
+            <div class="summary-panel">
+                <p class="summary-title">RESUMEN DE TU RESERVA</p>
+
+                <div class="summary-item">
+                    <span class="summary-key">SERVICIO</span>
+                    <span class="summary-val empty" id="sum-service">Sin seleccionar</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-key">PRECIO</span>
+                    <span class="summary-val empty gold" id="sum-price">—</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-key">FECHA</span>
+                    <span class="summary-val empty" id="sum-date">Sin seleccionar</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-key">HORARIO</span>
+                    <span class="summary-val empty" id="sum-time">Sin seleccionar</span>
+                </div>
+
+                <!-- Datos del cliente -->
+                <div class="client-form">
+                    <p class="panel-section-title" style="margin-bottom: 6px;">04 — TUS DATOS</p>
+                    <div class="form-group">
+                        <label for="client-name">Nombre completo</label>
+                        <input type="text" id="client-name" placeholder="Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-phone">Teléfono / WhatsApp</label>
+                        <input type="tel" id="client-phone" placeholder="+54 11 xxxx-xxxx">
+                    </div>
+                </div>
+
+                <button class="btn-confirm" id="btn-confirm" disabled>
+                    CONFIRMAR RESERVA
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ===================== MODAL ===================== -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <span class="modal-icon">✅</span>
+            <h2>¡RESERVA CONFIRMADA!</h2>
+            <p>Tu turno fue reservado con éxito. Te esperamos en nuestra barbería.</p>
+            <div class="modal-detail">
+                <div class="modal-detail-row">
+                    <span>CLIENTE</span>
+                    <span id="modal-name"></span>
+                </div>
+                <div class="modal-detail-row">
+                    <span>SERVICIO</span>
+                    <span id="modal-service"></span>
+                </div>
+                <div class="modal-detail-row">
+                    <span>FECHA</span>
+                    <span id="modal-date"></span>
+                </div>
+                <div class="modal-detail-row">
+                    <span>HORARIO</span>
+                    <span id="modal-time"></span>
+                </div>
+                <div class="modal-detail-row">
+                    <span>PRECIO</span>
+                    <span id="modal-price" style="color: #f4a900;"></span>
+                </div>
+            </div>
+            <button class="modal-btn" id="modal-close">ACEPTAR</button>
+        </div>
+    </div>
+
+    <script src="js/reservas.js"></script>
+
+</body>
+
+</html>

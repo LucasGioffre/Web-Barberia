@@ -1,0 +1,600 @@
+/* =============================================
+           PÁGINA DE RESERVAS - ESTILOS ESPECÍFICOS
+           ============================================= */
+
+body {
+    background-color: #0f0f0f;
+    color: white;
+    min-height: 100vh;
+}
+
+/* ---- Layout principal ---- */
+.reservas-page {
+    min-height: calc(100vh - 68px);
+    padding: 70px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.reservas-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.reservas-header .section-badge {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: #f4a900;
+    border: 1px solid #f4a900;
+    padding: 4px 14px;
+    margin-bottom: 16px;
+}
+
+.reservas-header h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin: 0 0 12px 0;
+    color: white;
+}
+
+.reservas-header p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 16px;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ---- Stepper ---- */
+.stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 50px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.step.active {
+    color: white;
+}
+
+.step.done {
+    color: #f4a900;
+}
+
+.step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.step.active .step-num {
+    border-color: white;
+    background-color: white;
+    color: black;
+}
+
+.step.done .step-num {
+    border-color: #f4a900;
+    background-color: #f4a900;
+    color: black;
+}
+
+.step-line {
+    width: 50px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.12);
+    margin: 0 8px;
+}
+
+/* ---- Contenedor principal ---- */
+.reservas-container {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* ---- Panel izquierdo: Selección ---- */
+.selection-panel {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 36px;
+}
+
+/* ---- Sección de Servicio ---- */
+.panel-section {
+    margin-bottom: 32px;
+}
+
+.panel-section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: #f4a900;
+    margin: 0 0 14px 0;
+    font-weight: 500;
+}
+
+.service-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.service-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+}
+
+.service-option:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.service-option.selected {
+    border-color: #f4a900;
+    background-color: rgba(244, 169, 0, 0.08);
+}
+
+.service-option .name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: white;
+}
+
+.service-option .price {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    color: #f4a900;
+    letter-spacing: 0.05em;
+}
+
+/* ---- Calendario ---- */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.calendar-month {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: white;
+}
+
+.calendar-nav-btn {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.6);
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-nav-btn:hover {
+    border-color: #f4a900;
+    color: #f4a900;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendar-day-label {
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.3);
+    padding: 6px 0;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    border-radius: 2px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.calendar-day:hover:not(.disabled):not(.empty) {
+    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.07);
+    color: white;
+}
+
+.calendar-day.selected {
+    background-color: #f4a900;
+    color: black;
+    font-weight: 600;
+    border-color: #f4a900;
+}
+
+.calendar-day.today {
+    border-color: rgba(244, 169, 0, 0.4);
+    color: #f4a900;
+}
+
+.calendar-day.disabled {
+    color: rgba(255, 255, 255, 0.15);
+    cursor: not-allowed;
+}
+
+.calendar-day.empty {
+    cursor: default;
+}
+
+/* ---- Horarios ---- */
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.time-slot {
+    padding: 8px 6px;
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: rgba(255, 255, 255, 0.7);
+    user-select: none;
+}
+
+.time-slot:hover:not(.taken) {
+    border-color: rgba(255, 255, 255, 0.35);
+    color: white;
+}
+
+.time-slot.selected {
+    background-color: #f4a900;
+    border-color: #f4a900;
+    color: black;
+    font-weight: 600;
+}
+
+.time-slot.taken {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.15);
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.no-date-msg {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+    padding: 12px 0;
+}
+
+/* ---- Panel derecho: Resumen ---- */
+.summary-panel {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 36px;
+    position: sticky;
+    top: 90px;
+}
+
+.summary-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    color: rgba(255, 255, 255, 0.4);
+    margin: 0 0 24px 0;
+    font-weight: 400;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.summary-item:last-of-type {
+    border-bottom: none;
+}
+
+.summary-key {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.35);
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.summary-val {
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: white;
+    text-align: right;
+    max-width: 180px;
+}
+
+.summary-val.empty {
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+    font-style: italic;
+}
+
+.summary-val.gold {
+    color: #f4a900;
+}
+
+/* Datos del cliente */
+.client-form {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.client-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.client-form label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.client-form input {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: white;
+    padding: 11px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.client-form input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.client-form input:focus {
+    border-color: #f4a900;
+}
+
+/* Botón confirmar */
+.btn-confirm {
+    width: 100%;
+    margin-top: 24px;
+    background-color: #f4a900;
+    color: black;
+    border: none;
+    padding: 16px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-confirm:hover:not(:disabled) {
+    background-color: #ffc533;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(244, 169, 0, 0.35);
+}
+
+.btn-confirm:disabled {
+    background-color: rgba(244, 169, 0, 0.2);
+    color: rgba(0, 0, 0, 0.4);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ---- Modal de confirmación ---- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.modal-overlay.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal {
+    background-color: #141414;
+    border: 1px solid rgba(244, 169, 0, 0.4);
+    padding: 50px 40px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.35s ease;
+}
+
+.modal-overlay.visible .modal {
+    transform: translateY(0);
+}
+
+.modal-icon {
+    font-size: 52px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.modal h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: white;
+    margin: 0 0 10px 0;
+}
+
+.modal p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 30px 0;
+}
+
+.modal-detail {
+    background-color: rgba(244, 169, 0, 0.07);
+    border: 1px solid rgba(244, 169, 0, 0.2);
+    padding: 20px;
+    margin-bottom: 28px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-detail-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.modal-detail-row span:first-child {
+    color: rgba(255, 255, 255, 0.4);
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.08em;
+    font-size: 12px;
+}
+
+.modal-detail-row span:last-child {
+    color: white;
+    font-weight: 500;
+}
+
+.modal-btn {
+    background-color: #f4a900;
+    color: black;
+    border: none;
+    padding: 14px 36px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.modal-btn:hover {
+    background-color: #ffc533;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .reservas-page {
+        padding: 40px 16px;
+    }
+
+    .reservas-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .reservas-header h1 {
+        font-size: 34px;
+    }
+
+    .stepper {
+        gap: 0;
+    }
+
+    .step span:not(.step-num) {
+        display: none;
+    }
+
+    .step-line {
+        width: 28px;
+    }
+
+    .selection-panel,
+    .summary-panel {
+        padding: 24px 20px;
+    }
+
+    .time-slots {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .summary-panel {
+        position: static;
+    }
+
+    .modal {
+        padding: 36px 24px;
+    }
+}
